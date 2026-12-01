@@ -44,14 +44,14 @@ const PRESSE = [
     note: "International",
     img: "/cas-ligugeenne/presse/04.jpg",
     desc: "Un club amateur français dans un média suivi par des passionnés du monde entier.",
-    href: "#",
+    href: "https://www.instagram.com/p/DcduKY7jCJB/",
   },
   {
     outlet: "Dégaine by So Foot",
     note: "France",
     img: "/cas-ligugeenne/presse/05.jpg",
     desc: "Le projet Club Ambassadeur raconté par le média lifestyle de So Foot.",
-    href: "https://www.sofoot.com/",
+    href: "https://www.instagram.com/p/DcdROyYDkul/",
   },
   {
     outlet: "France 3 Nouvelle-Aquitaine",
