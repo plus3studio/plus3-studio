@@ -107,7 +107,7 @@ export default function Navbar({ logoSrc }: NavbarProps) {
         >
           {l.label}
           {active && (
-            <span className="absolute inset-x-4 -bottom-2 h-px rounded-full bg-lime" />
+            <span className="absolute inset-x-4 -bottom-0.5 h-px rounded-full bg-lime" />
           )}
           <HoverRing color="border-lime" />
         </Comp>
