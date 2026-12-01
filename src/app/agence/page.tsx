@@ -109,6 +109,34 @@ const PRESSE = [
     desc: "La presse locale revient sur l'aventure du club de Ligugé et sa portée bien au-delà de la Vienne.",
     href: "https://www.lanouvellerepublique.fr/vienne/commune/liguge/liguge-la-ligugeenne-football-devoile-la-tunique-1787668866",
   },
+  {
+    outlet: "District de la Vienne",
+    note: "FFF",
+    img: "/cas-ligugeenne/presse/12-district.jpg",
+    desc: "Le District de la Vienne de Football annonce La Ligugéenne lauréate du dispositif Club Ambassadeur.",
+    href: "https://foot86.fff.fr/simple/la-ligugeenne-football-retenu-comme-club-ambassadeur/",
+  },
+  {
+    outlet: "ici",
+    note: "France Bleu · Vienne",
+    img: "/cas-ligugeenne/presse/11-ici.jpg",
+    desc: "Reportage sur le club de Ligugé accompagné comme un club professionnel par +3 Studio.",
+    href: "https://www.ici.fr/nouvelle-aquitaine/vienne-86/poitiers/foot-amateur-liguge-va-beneficier-des-services-d-une-agence-de-communication-comme-un-club-professionnel-4395391",
+  },
+  {
+    outlet: "Le 7",
+    note: "Vienne",
+    img: "/cas-ligugeenne/presse/10-le7.jpg",
+    desc: "Le magazine de la Vienne raconte comment +3 Studio fait passer le foot amateur à l'ère professionnelle.",
+    href: "https://www.le7.info/article/27195-quand-le-foot-amateur-passe-a-lere-professionnelle",
+  },
+  {
+    outlet: "Ville de Ligugé",
+    note: "Commune",
+    img: "/cas-ligugeenne/presse/09-liguge.jpg",
+    desc: "La commune de Ligugé salue la sélection de La Ligugéenne comme Club Ambassadeur porté par +3 Studio.",
+    href: "https://www.liguge.fr/actualites/vie-associative/la-ligugeenne-football-retenue-pour-un-dispositif-national-de-communication-sportive",
+  },
 ];
 
 export default function AgencePage() {
@@ -170,8 +198,7 @@ export default function AgencePage() {
           </h2>
           <div className="reveal reveal-delay-2 mt-6 space-y-4 text-base leading-relaxed text-ink/80 md:text-lg">
             <p>
-              Tout commence dans un club de football semi-pro, là où se croisent celles
-              et ceux qui deviendront les fondateurs de +3 Studio. Même passion du sport,
+              Tout commence dans un club de football semi-pro, là où se croisent ceux qui deviendront les fondateurs de +3 Studio. Même passion du sport,
               même constat : sur le terrain, les clubs et les joueurs donnent tout. En
               dehors, leur image ne suit pas toujours, loin de ce qu&rsquo;ils valent
               vraiment.
