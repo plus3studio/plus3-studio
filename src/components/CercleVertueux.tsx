@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type Step = {
   n: number;
@@ -151,6 +151,167 @@ function Pastille({ s, i, active, onHover }: { s: Step; i: number; active: boole
   );
 }
 
+const STEP_ANGLE = 360 / STEPS.length;
+
+/** MOBILE : roue rotative — étape active en haut, les autres floutées autour. */
+function CercleMobile() {
+  const [rot, setRot] = useState(0);
+  const drag = useRef<{ x: number; rot: number; on: boolean; moved: boolean }>({
+    x: 0,
+    rot: 0,
+    on: false,
+    moved: false,
+  });
+
+  const snap = (r: number) => Math.round(r / STEP_ANGLE) * STEP_ANGLE;
+  const activeIdx =
+    ((Math.round(-rot / STEP_ANGLE) % STEPS.length) + STEPS.length) % STEPS.length;
+  const active = STEPS[activeIdx];
+
+  const onDown = (e: React.PointerEvent) => {
+    drag.current = { x: e.clientX, rot, on: true, moved: false };
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (!drag.current.on) return;
+    const dx = e.clientX - drag.current.x;
+    if (Math.abs(dx) > 3) drag.current.moved = true;
+    setRot(drag.current.rot + dx * 0.55);
+  };
+  const onUp = () => {
+    if (!drag.current.on) return;
+    drag.current.on = false;
+    setRot((r) => snap(r));
+  };
+  const go = (dir: number) => setRot((r) => snap(r) - dir * STEP_ANGLE);
+  const goTo = (i: number) => {
+    if (drag.current.moved) return; // ne pas déclencher après un glissement
+    setRot(-STEP_ANGLE * i);
+  };
+
+  const Rm = 40; // rayon de la roue (% du conteneur)
+
+  return (
+    <div className="lg:hidden">
+      <div
+        className="relative mx-auto aspect-square w-full max-w-[330px] touch-none select-none"
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+      >
+        {/* cercle guide */}
+        <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
+          <circle
+            cx="50"
+            cy="50"
+            r={Rm}
+            fill="none"
+            stroke="#dc2626"
+            strokeOpacity="0.25"
+            strokeWidth="0.5"
+            strokeDasharray="1.6 1.6"
+          />
+        </svg>
+
+        {/* texte central (étape active) */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-40 text-center">
+            <span className="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white">
+              {active.n}
+            </span>
+            <p className="mt-2 text-sm font-bold leading-tight text-ink">{active.label}</p>
+            <p className="mt-1 text-xs leading-snug text-ink/60">{active.desc}</p>
+          </div>
+        </div>
+
+        {/* pastilles sur la roue */}
+        {STEPS.map((s, i) => {
+          const ang = -90 + STEP_ANGLE * i + rot;
+          const rad = (ang * Math.PI) / 180;
+          const x = 50 + Rm * Math.cos(rad);
+          const y = 50 + Rm * Math.sin(rad);
+          let d = (((ang + 90) % 360) + 360) % 360;
+          if (d > 180) d = 360 - d; // distance au sommet (0 = actif)
+          const isActive = d < STEP_ANGLE / 2;
+          const f = Math.min(d / 120, 1); // 0 actif → 1 loin
+          const opacity = 1 - 0.78 * f;
+          const blur = Math.min(d / 22, 5);
+          const scale = isActive ? 1.15 : 1 - 0.28 * f;
+          return (
+            <button
+              key={s.n}
+              type="button"
+              aria-label={`Étape ${s.n} : ${s.label}`}
+              onClick={() => goTo(i)}
+              className="absolute z-10"
+              style={{
+                left: `${x}%`,
+                top: `${y}%`,
+                transform: `translate(-50%,-50%) scale(${scale})`,
+                opacity,
+                filter: blur ? `blur(${blur}px)` : undefined,
+                transition: drag.current.on
+                  ? "none"
+                  : "transform 0.35s ease, opacity 0.35s ease, filter 0.35s ease",
+              }}
+            >
+              <span
+                className={`relative flex h-12 w-12 items-center justify-center rounded-full ring-1 ring-black/5 ${
+                  isActive ? "shadow-lg" : ""
+                }`}
+                style={{ background: tint(i) }}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#0a0a0a"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {s.icon}
+                </svg>
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[9px] font-bold text-white">
+                  {s.n}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* contrôles */}
+      <div className="mt-4 flex items-center justify-center gap-5">
+        <button
+          type="button"
+          onClick={() => go(-1)}
+          aria-label="Étape précédente"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-bone-200 text-ink transition hover:border-ink"
+        >
+          &#8249;
+        </button>
+        <span className="text-xs font-semibold uppercase tracking-wider text-ink/50">
+          {activeIdx + 1} / {STEPS.length}
+        </span>
+        <button
+          type="button"
+          onClick={() => go(1)}
+          aria-label="Étape suivante"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-bone-200 text-ink transition hover:border-ink"
+        >
+          &#8250;
+        </button>
+      </div>
+      <p className="mt-3 text-center text-[11px] uppercase tracking-[0.18em] text-ink/35">
+        Glissez pour tourner
+      </p>
+    </div>
+  );
+}
+
 export default function CercleVertueux() {
   const [active, setActive] = useState<number>(-1);
 
@@ -169,32 +330,8 @@ export default function CercleVertueux() {
         ))}
       </div>
 
-      {/* MOBILE / TABLETTE : liste */}
-      <div className="lg:hidden">
-        <ol className="space-y-3">
-          {STEPS.map((s, i) => (
-            <li
-              key={s.n}
-              className="flex gap-4 rounded-2xl border border-bone-200 bg-white p-4"
-            >
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 ring-black/5"
-                style={{ background: tint(i) }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                  {s.icon}
-                </svg>
-              </span>
-              <div>
-                <p className="text-sm font-bold text-ink">
-                  <span className="text-red-600">{s.n}.</span> {s.label}
-                </p>
-                <p className="mt-1 text-xs leading-snug text-ink/60">{s.desc}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+      {/* MOBILE / TABLETTE : roue rotative */}
+      <CercleMobile />
     </div>
   );
 }
