@@ -239,7 +239,7 @@ export default function Navbar({ logoSrc }: NavbarProps) {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-7 lg:gap-8">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
           {links.map((l) => (
             <DesktopLink key={l.href} l={l} active={isActive(l)} />
           ))}
@@ -251,7 +251,7 @@ export default function Navbar({ logoSrc }: NavbarProps) {
           aria-label="Ouvrir le menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`md:hidden flex h-10 w-10 items-center justify-center rounded-full backdrop-blur transition ${
+          className={`lg:hidden flex h-10 w-10 items-center justify-center rounded-full backdrop-blur transition ${
             isDark
               ? "border border-bone-200 bg-white/80"
               : "border border-white/30 bg-white/10"
@@ -280,7 +280,7 @@ export default function Navbar({ logoSrc }: NavbarProps) {
 
       {/* Mobile panel */}
       <div
-        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-500 ease-out ${
+        className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-500 ease-out ${
           open ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >

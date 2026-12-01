@@ -68,7 +68,7 @@ export default function DomainesAgence() {
   const [open, setOpen] = useState<number>(-1);
 
   return (
-    <div className="mt-12 grid items-start gap-5 md:grid-cols-3">
+    <div className="mt-12 grid items-start gap-5 lg:grid-cols-3">
       {DOMAINES.map((d, i) => {
         const isOpen = open === i;
         return (
