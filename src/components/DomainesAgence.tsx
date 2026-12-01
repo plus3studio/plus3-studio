@@ -35,8 +35,8 @@ const DOMAINES: Domaine[] = [
     title: "Joueurs",
     players: true,
     teaser: "Construire l'image d'un athlète, sur et en dehors du terrain.",
-    img: "/agence/joueur-pavard.jpg",
-    pos: "50% 18%",
+    img: "/agence/joueur-pavard-domaine.jpg",
+    pos: "50% 50%",
     includes: [
       "Un shooting de personal branding",
       "L'annonce d'un transfert ou d'une signature",
@@ -50,8 +50,8 @@ const DOMAINES: Domaine[] = [
   {
     title: "Marques & événements",
     teaser: "Faire vivre une marque ou un événement en image.",
-    img: "/agence/arena.jpg",
-    pos: "50% 72%",
+    img: "/agence/arena-domaine.jpg",
+    pos: "50% 50%",
     includes: [
       "Un film de marque ou une publicité",
       "La captation d'un événement",
