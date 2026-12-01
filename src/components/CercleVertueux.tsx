@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Step = {
   n: number;
@@ -128,6 +128,9 @@ function Pastille({ s, i, active, onHover }: { s: Step; i: number; active: boole
         }`}
         style={{ background: tint(i) }}
       >
+        {active && (
+          <span className="pointer-events-none absolute -inset-1 rounded-full ring-2 ring-red-500/40 [animation:ping_1.8s_cubic-bezier(0,0,0.2,1)_infinite]" />
+        )}
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           {s.icon}
         </svg>
@@ -156,6 +159,7 @@ const STEP_ANGLE = 360 / STEPS.length;
 /** MOBILE : roue rotative — étape active en haut, les autres floutées autour. */
 function CercleMobile() {
   const [rot, setRot] = useState(0);
+  const [autoM, setAutoM] = useState(true);
   const drag = useRef<{ x: number; rot: number; on: boolean; moved: boolean }>({
     x: 0,
     rot: 0,
@@ -168,7 +172,18 @@ function CercleMobile() {
     ((Math.round(-rot / STEP_ANGLE) % STEPS.length) + STEPS.length) % STEPS.length;
   const active = STEPS[activeIdx];
 
+  // Rotation auto au départ, jusqu'au premier contact
+  useEffect(() => {
+    if (!autoM) return;
+    const id = setInterval(
+      () => setRot((r) => Math.round(r / STEP_ANGLE) * STEP_ANGLE - STEP_ANGLE),
+      2500,
+    );
+    return () => clearInterval(id);
+  }, [autoM]);
+
   const onDown = (e: React.PointerEvent) => {
+    setAutoM(false);
     drag.current = { x: e.clientX, rot, on: true, moved: false };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   };
@@ -183,9 +198,13 @@ function CercleMobile() {
     drag.current.on = false;
     setRot((r) => snap(r));
   };
-  const go = (dir: number) => setRot((r) => snap(r) - dir * STEP_ANGLE);
+  const go = (dir: number) => {
+    setAutoM(false);
+    setRot((r) => snap(r) - dir * STEP_ANGLE);
+  };
   const goTo = (i: number) => {
     if (drag.current.moved) return; // ne pas déclencher après un glissement
+    setAutoM(false);
     setRot(-STEP_ANGLE * i);
   };
 
@@ -313,20 +332,36 @@ function CercleMobile() {
 }
 
 export default function CercleVertueux() {
-  const [active, setActive] = useState<number>(-1);
+  const [active, setActive] = useState<number>(0);
+  const [auto, setAuto] = useState(true);
+
+  // Surlignage qui tourne tout seul, jusqu'à la première interaction
+  useEffect(() => {
+    if (!auto) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % STEPS.length), 2600);
+    return () => clearInterval(id);
+  }, [auto]);
+
+  const onHover = (i: number) => {
+    if (i < 0) return; // on garde l'étape survolée
+    setAuto(false);
+    setActive(i);
+  };
 
   return (
     <div className="mt-12">
       {/* DESKTOP : cercle */}
       <div className="relative mx-auto hidden aspect-square w-full max-w-[760px] lg:block">
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
-          <circle cx="50" cy="50" r={R} fill="none" stroke="#dc2626" strokeOpacity="0.3" strokeWidth="0.4" strokeDasharray="1.4 1.4" />
+          <circle cx="50" cy="50" r={R} fill="none" stroke="#dc2626" strokeOpacity="0.3" strokeWidth="0.4" strokeDasharray="1.4 1.4">
+            <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="60s" repeatCount="indefinite" />
+          </circle>
           {/* flèches sens horaire */}
           <polygon points="80.4,48 82.4,50 80.4,52" fill="#dc2626" fillOpacity="0.55" />
           <polygon points="19.6,52 17.6,50 19.6,48" fill="#dc2626" fillOpacity="0.55" />
         </svg>
         {STEPS.map((s, i) => (
-          <Pastille key={s.n} s={s} i={i} active={active === i} onHover={setActive} />
+          <Pastille key={s.n} s={s} i={i} active={active === i} onHover={onHover} />
         ))}
       </div>
 
