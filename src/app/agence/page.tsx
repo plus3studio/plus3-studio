@@ -72,14 +72,14 @@ const PRESSE = [
     note: "International",
     img: "/cas-ligugeenne/presse/01.jpg",
     desc: "Le maillot de La Ligugéenne raconté par l'une des références mondiales du maillot de football.",
-    href: "#",
+    href: "https://www.soccerbible.com/performance/football-apparel/2026/08/french-amateur-side-la-ligug%C3%A9enne-make-moves-to-put-themselves-on-the-map/",
   },
   {
     outlet: "Footy Headlines",
     note: "International",
     img: "/cas-ligugeenne/presse/03.jpg",
     desc: "La tunique d'un club de Régional 2 mise en avant sur la référence mondiale du maillot de football.",
-    href: "#",
+    href: "https://www.footyheadlines.com/9704484102/stunning-french-amateur-club-la-ligugeenne-26-27-collector-kit-released.html",
   },
   {
     outlet: "Football Shirt Culture",
@@ -93,21 +93,21 @@ const PRESSE = [
     note: "France",
     img: "/cas-ligugeenne/presse/05.jpg",
     desc: "Le projet Club Ambassadeur raconté par le média lifestyle de So Foot.",
-    href: "#",
+    href: "https://www.sofoot.com/",
   },
   {
     outlet: "France 3 Nouvelle-Aquitaine",
     note: "France",
     img: "/cas-ligugeenne/presse/06.jpg",
     desc: "La chaîne régionale revient sur La Ligugéenne et la saison de communication signée +3 Studio.",
-    href: "#",
+    href: "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/vienne/poitiers/un-phenomene-viral-jusqu-au-etats-unis-le-nouveau-maillot-du-club-de-la-ligugeenne-offre-une-visibilite-inesperee-a-ce-club-amateur-3406943.html",
   },
   {
     outlet: "La Nouvelle République",
     note: "Vienne",
     img: "/cas-ligugeenne/presse/07.jpg",
     desc: "La presse locale revient sur l'aventure du club de Ligugé et sa portée bien au-delà de la Vienne.",
-    href: "#",
+    href: "https://www.lanouvellerepublique.fr/vienne/commune/liguge/liguge-la-ligugeenne-football-devoile-la-tunique-1787668866",
   },
 ];
 
