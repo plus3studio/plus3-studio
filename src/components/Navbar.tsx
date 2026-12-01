@@ -171,10 +171,7 @@ export default function Navbar({ logoSrc }: NavbarProps) {
           onClick={() => setOpen(false)}
           className="flex items-center justify-between py-4"
         >
-          <span className="relative inline-block pb-1 text-lg font-semibold text-ink">
-            {l.label}
-            <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-lime" />
-          </span>
+          <span className="text-lg font-semibold text-ink">{l.label}</span>
           <span className="text-mist-400 text-sm">&rarr;</span>
         </Comp>
       );
