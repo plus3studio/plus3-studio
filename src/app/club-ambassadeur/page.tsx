@@ -78,14 +78,14 @@ const PRESSE = [
     outlet: "ici",
     note: "France Bleu · Vienne",
     img: "/cas-ligugeenne/presse/11-ici.jpg",
-    desc: "Reportage sur le club de Ligugé accompagné comme un club professionnel par +3 Studio.",
+    desc: "ici consacre un reportage au club de Ligugé et à son accompagnement par +3 Studio.",
     href: "https://www.ici.fr/nouvelle-aquitaine/vienne-86/poitiers/foot-amateur-liguge-va-beneficier-des-services-d-une-agence-de-communication-comme-un-club-professionnel-4395391",
   },
   {
     outlet: "Le 7",
     note: "Vienne",
     img: "/cas-ligugeenne/presse/10-le7.jpg",
-    desc: "Le magazine de la Vienne raconte comment +3 Studio fait passer le foot amateur à l'ère professionnelle.",
+    desc: "Le 7 raconte le lancement de notre programme Club Ambassadeur.",
     href: "https://www.le7.info/article/27195-quand-le-foot-amateur-passe-a-lere-professionnelle",
   },
   {
@@ -99,7 +99,7 @@ const PRESSE = [
     outlet: "Felipe Saad",
     note: "Réactions",
     img: "/cas-ligugeenne/presse/08.jpg",
-    desc: "Le maillot repéré et partagé par d'anciens joueurs professionnels.",
+    desc: "Partagé par des consultants Ligue 1+ et d'anciens joueurs professionnels.",
     href: "#",
   },
 ];
