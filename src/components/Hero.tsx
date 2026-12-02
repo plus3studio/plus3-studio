@@ -60,6 +60,11 @@ export default function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-ink/30"
       />
+      {/* Fondu bas : lie le hero au bloc suivant (#0a0a0a) et couvre les sous-titres incrustés */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink via-ink/60 to-transparent"
+      />
 
       {/* ── CONTENT ──────────────────────────────────────────────────── */}
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-24 pt-36 md:px-10 md:pb-40 md:pt-52">
