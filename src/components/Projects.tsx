@@ -25,9 +25,11 @@ const decoColorMap: Record<Project["decoColor"], string> = {
 function ProjectCard({
   project,
   onClick,
+  className,
 }: {
   project: Project;
   onClick: () => void;
+  className?: string;
 }) {
   const hasCover = Boolean(project.cover);
 
@@ -133,7 +135,7 @@ function ProjectCard({
     <article
       id={`projet-${project.id}`}
       onClick={onClick}
-      className="group scroll-mt-28 cursor-pointer rounded-2xl"
+      className={`group scroll-mt-28 cursor-pointer rounded-2xl ${className ?? ""}`}
     >
       {/* Même emprise (aspect 4/5) pour toutes les cartes → alignées */}
       <div className="relative aspect-[4/5]">
@@ -220,7 +222,7 @@ export default function Projects({
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const visible = preview
-    ? filtered.slice(0, 3)
+    ? filtered.slice(0, 4) // 4 sur mobile (2×2), le 4e masqué sur ordi → 3 alignés
     : filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
   const canPrev = page > 0;
   const canNext = page < totalPages - 1;
@@ -273,11 +275,12 @@ export default function Projects({
 
           {/* Grid: 3 columns × 2 rows */}
           <div ref={gridRef} className="grid scroll-mt-28 gap-4 grid-cols-2 md:gap-8 lg:grid-cols-3">
-            {visible.map((project) => (
+            {visible.map((project, i) => (
               <ProjectCard
                 key={project.id}
                 project={project}
                 onClick={() => setOpenProject(project)}
+                className={preview && i === 3 ? "lg:hidden" : undefined}
               />
             ))}
           </div>
