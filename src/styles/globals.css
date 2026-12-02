@@ -114,3 +114,7 @@ body {
   mix-blend-mode: overlay;
   opacity: 0.5;
 }
+
+/* Masque la barre de défilement (bandeau de logos mobile) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

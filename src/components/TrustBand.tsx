@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TrustMarquee from "./TrustMarquee";
 
 const LOGOS = [
   { src: "/trust/fff.png", alt: "Fédération Française de Football — FFF", href: "/projets#projet-EDF-Futsal" },
@@ -21,7 +22,11 @@ export default function TrustBand() {
         <p className="text-center text-[10px] uppercase tracking-[0.25em] text-white/40">
           Ils nous ont fait confiance
         </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-7 md:mt-12 md:gap-x-14">
+        {/* Mobile : bandeau défilant */}
+        <TrustMarquee logos={LOGOS} />
+
+        {/* Desktop : grille centrée */}
+        <div className="mt-10 hidden flex-wrap items-center justify-center gap-x-10 gap-y-7 md:mt-12 md:flex md:gap-x-14">
           {LOGOS.map((l) => (
             <Link key={l.src} href={l.href} aria-label={l.alt}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
