@@ -44,24 +44,6 @@ export default function ProjetsPage() {
       {/* PORTFOLIO complet */}
       <Projects projects={projects} showHeading={false} />
 
-      {/* ÉTUDES DE CAS */}
-      <section className="border-t border-white/10 bg-ink py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 md:px-10">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-white/50">
-            En détail
-          </span>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
-            Case Study
-          </h2>
-          <p className="mt-4 max-w-2xl text-base text-white/60 md:text-lg">
-            Trois projets racontés de l&rsquo;intérieur : la demande, l&rsquo;intention,
-            la réflexion et les livrables.
-          </p>
-
-          <EtudesDeCas />
-        </div>
-      </section>
-
       {/* Teaser +3 Players (cross-link projets joueurs) */}
       <section className="border-t border-white/10 bg-ink py-20 md:py-28">
         <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-10">
@@ -87,6 +69,24 @@ export default function ProjetsPage() {
               &rarr;
             </span>
           </Link>
+        </div>
+      </section>
+
+      {/* ÉTUDES DE CAS */}
+      <section className="border-t border-white/10 bg-ink py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-10">
+          <span className="text-[10px] uppercase tracking-[0.25em] text-white/50">
+            En détail
+          </span>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
+            Case Study
+          </h2>
+          <p className="mt-4 max-w-2xl text-base text-white/60 md:text-lg">
+            Trois projets racontés de l&rsquo;intérieur : la demande, l&rsquo;intention,
+            la réflexion et les livrables.
+          </p>
+
+          <EtudesDeCas />
         </div>
       </section>
 
