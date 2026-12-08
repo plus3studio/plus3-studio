@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Poppins, Instrument_Serif } from "next/font/google";
 import { site } from "@/data/site";
 import "@/styles/globals.css";
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
     "club ambassadeur",
   ],
   alternates: { canonical: "/" },
+  verification: { google: "fR54QlBEz_lRZdmoz-Uu7tvMYOpz97GOAIZcBBQN58Y" },
   openGraph: {
     type: "website",
     locale: "fr_FR",
@@ -98,6 +100,17 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         {children}
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-CE2YN7L263"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CE2YN7L263');`}
+        </Script>
       </body>
     </html>
   );
