@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Poppins, Instrument_Serif } from "next/font/google";
+import CookieBanner from "@/components/CookieBanner";
 import { site } from "@/data/site";
 import "@/styles/globals.css";
 
@@ -100,17 +100,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         {children}
-        {/* Google Analytics 4 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-CE2YN7L263"
-          strategy="afterInteractive"
-        />
-        <Script id="ga4" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-CE2YN7L263');`}
-        </Script>
+        {/* Mesure d'audience chargée uniquement après consentement */}
+        <CookieBanner />
       </body>
     </html>
   );

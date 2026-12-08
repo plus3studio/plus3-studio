@@ -62,6 +62,34 @@ export default function ProjetsPage() {
         </div>
       </section>
 
+      {/* Teaser +3 Players (cross-link projets joueurs) */}
+      <section className="border-t border-white/10 bg-ink py-20 md:py-28">
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-10">
+          <div className="max-w-xl">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-red-500">
+              +3 Players
+            </span>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-4xl">
+              Nos projets avec les joueurs ont leur propre univers.
+            </h2>
+            <p className="mt-4 text-white/60">
+              Personal branding, annonces de transfert, contenus match day et
+              lifestyle : d&eacute;couvrez l&rsquo;offre d&eacute;di&eacute;e aux joueurs
+              professionnels.
+            </p>
+          </div>
+          <Link
+            href="/plus3-players"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-red-600 px-8 py-4 text-sm font-semibold text-white transition hover:bg-red-500"
+          >
+            Découvrir +3 Players
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
+              &rarr;
+            </span>
+          </Link>
+        </div>
+      </section>
+
       {/* Teaser agence (cross-link) */}
       <section className="bg-[#0a0a0a] py-20 md:py-28">
         <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-10">
