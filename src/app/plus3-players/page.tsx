@@ -176,7 +176,7 @@ export default function Plus3PlayersPage() {
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-red-600 px-8 py-4 text-sm font-semibold text-white transition hover:bg-red-500"
             >
               Travailler avec nous &rarr;
@@ -407,7 +407,7 @@ export default function Plus3PlayersPage() {
               </p>
             </div>
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-500"
             >
               Demander un devis &rarr;
@@ -434,7 +434,7 @@ export default function Plus3PlayersPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-red-600 px-8 py-4 text-sm font-semibold text-white transition hover:bg-red-500"
             >
               Nous contacter &rarr;

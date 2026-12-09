@@ -235,6 +235,8 @@ export function getProjects(): Project[] {
       if (!media) continue;
       if (base === "cover") {
         cover = media;
+      } else if (base === "cas-cover") {
+        // Skip — couverture dédiée aux études de cas, pas une image de galerie
       } else if (base === "logo") {
         // Skip — logo is only used on the card overlay, not in the gallery
       } else {
